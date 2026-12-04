@@ -72,6 +72,7 @@ export default function About() {
                     src="/vision-image.png"
                     alt="Our vision"
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain"
                   />
                 </div>
@@ -88,6 +89,7 @@ export default function About() {
                     src="/mission-image.png"
                     alt="Our mission"
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-contain"
                   />
                 </div>
@@ -110,6 +112,7 @@ export default function About() {
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2837%29-ndNTr6gHSk1IKOHF5ki1MwR2txMy1W.png"
                   alt="Our core values"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-contain"
                 />
               </div>

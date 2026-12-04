@@ -1,28 +1,11 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { HeroSlider } from '@/components/hero-slider'
+import { BrochureDownload } from '@/components/brochure-download'
 
 export default function Home() {
-  const handleBrochureDownload = async () => {
-    try {
-      const response = await fetch('https://blobs.vusercontent.net/blob/Omkar%20Electricals%20Brochure1_compressed-pLpry6tyhAYN0R7b5XYU7TTscEdytl.pdf')
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = 'Omkar_Electricals_Brochure.pdf'
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
-    } catch (error) {
-      console.error('Failed to download brochure:', error)
-    }
-  }
   return (
     <>
       <Header />
@@ -62,6 +45,7 @@ export default function Home() {
                   src="/electrical-work.png"
                   alt="Electrical panel installation work"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
@@ -98,11 +82,13 @@ export default function Home() {
                 },
               ].map((service) => (
                 <div key={service.title} className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition">
-                  <div className="w-110 h-80 overflow-hidden">
-                    <img
+                  <div className="relative w-110 h-80 overflow-hidden">
+                    <Image
                       src={service.image}
                       alt={service.title}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   </div>
                   <div className="p-6">
@@ -116,7 +102,6 @@ export default function Home() {
             <div className="text-center">
               <Link
                 href="/contact"
-                prefetch={false}
                 className="inline-block text-accent-foreground px-8 py-3 rounded font-medium hover:opacity-90 transition font-inter"
                 style={{ backgroundColor: 'rgb(18, 79, 198)' }}
               >
@@ -133,6 +118,8 @@ export default function Home() {
               <img
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2836%29-3EwS6qKeNkFBEJGkIG24XL4Rs7gmQK.png"
                 alt="We Care - Electrical services"
+                loading="lazy"
+                decoding="async"
                 className="w-full max-w-4xl h-auto object-contain mb-8"
               />
               <p
@@ -161,18 +148,7 @@ export default function Home() {
             <p className="text-gray-300 mb-8 text-lg max-w-2xl mx-auto font-geist">
               Download our brochure to explore our electrical solutions, industry experience, and successful project portfolio.
             </p>
-            <button
-              onClick={handleBrochureDownload}
-              className="inline-flex items-center gap-3 px-8 py-3 rounded font-medium hover:opacity-90 transition font-inter cursor-pointer text-white"
-              style={{ backgroundColor: '#e81717' }}
-            >
-              Download Brochure
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2820%29-O93XTCqx94FrgBLROhZZAeM2mTPMj7.png"
-                alt="Download icon"
-                style={{ width: '18px', height: '18px' }}
-              />
-            </button>
+            <BrochureDownload />
           </div>
         </section>
       </main>

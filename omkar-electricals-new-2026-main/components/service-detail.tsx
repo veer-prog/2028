@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { FeatureCards } from './feature-cards'
 
 interface ServiceDetailProps {
@@ -40,9 +41,12 @@ export function ServiceDetail({
 
           {/* Mobile Image - Appears after description */}
           <div className="relative rounded-xl overflow-hidden shadow-lg flex items-center justify-center bg-gray-100">
-            <img
+            <Image
               src={image}
               alt={title}
+              width={1200}
+              height={800}
+              sizes="100vw"
               className="w-full h-auto object-contain"
             />
           </div>
@@ -54,13 +58,13 @@ export function ServiceDetail({
 
           {/* CTA Button */}
           <div className="pt-4">
-            <a
+            <Link
               href="/contact"
               className="inline-block text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition font-inter"
               style={{ backgroundColor: 'rgb(18, 79, 198)' }}
             >
               Request a Quote
-            </a>
+                </Link>
           </div>
         </div>
 
@@ -69,9 +73,12 @@ export function ServiceDetail({
           {/* Image */}
           <div className={`${imageFirst ? 'md:col-span-5' : 'md:col-start-8 md:col-span-5'} ${imageFirst ? 'order-1' : 'order-2'}`}>
             <div className="relative rounded-xl overflow-hidden shadow-lg flex items-center justify-center bg-gray-100">
-              <img
+              <Image
                 src={image}
                 alt={title}
+                width={1200}
+                height={800}
+                sizes="(max-width: 1280px) 42vw, 534px"
                 className="w-full h-auto object-contain"
               />
             </div>
@@ -94,13 +101,13 @@ export function ServiceDetail({
 
               {/* CTA Button */}
               <div className="pt-4">
-                <a
+                <Link
                   href="/contact"
                   className="inline-block text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition font-inter"
                   style={{ backgroundColor: 'rgb(18, 79, 198)' }}
                 >
                   Request a Quote
-                </a>
+            </Link>
               </div>
             </div>
           </div>
